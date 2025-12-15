@@ -1,6 +1,9 @@
 package com.example.ecommerce.security.jwt;
 
-import io.jsonwebtoken.*;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.MalformedJwtException;
+import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,19 +31,31 @@ public class JwtUtils {
         String bearerToken = request.getHeader("Authorization");
         logger.debug("Authorization Header: {}", bearerToken);
         if (bearerToken != null && bearerToken.startsWith("Bearer ")) {
-            return bearerToken.substring(7); // Remove Bearer prefix
+            return bearerToken.substring(7);
         }
         return null;
     }
 
     public String generateTokenFromUsername(UserDetails userDetails) {
-        String username = userDetails.getUsername();
-        return Jwts.builder()
-                .subject(username)
-                .issuedAt(new Date())
-                .expiration(new Date((new Date()).getTime() + jwtExpirationMs))
-                .signWith(key())
-                .compact();
+        try {
+            logger.info("Generating token for user: {}", userDetails.getUsername());
+            logger.info("UserDetails class: {}", userDetails.getClass().getName());
+            logger.info("User authorities: {}", userDetails.getAuthorities());
+
+            String token = Jwts.builder()
+                    .subject(userDetails.getUsername())
+                    .issuedAt(new Date())
+                    .expiration(new Date((new Date()).getTime() + jwtExpirationMs))
+                    .signWith(key())
+                    .compact();
+
+            logger.info("Token generated successfully, length: {}", token.length());
+            return token;
+
+        } catch (Exception e) {
+            logger.error("Failed to generate token: {}", e.getMessage(), e);
+            throw new RuntimeException("Token generation failed", e);
+        }
     }
 
     public String getUserNameFromJwtToken(String token) {

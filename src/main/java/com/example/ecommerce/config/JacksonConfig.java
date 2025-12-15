@@ -1,5 +1,7 @@
 package com.example.ecommerce.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,7 +11,12 @@ import tools.jackson.databind.MapperFeature;
 
 @Configuration
 public class JacksonConfig {
-
+    @Bean
+    public ObjectMapper objectMapper() {
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+        return mapper;
+    }
     @Bean
     public JsonMapperBuilderCustomizer jacksonCustomizer() {
         return jsonMapperBuilder -> jsonMapperBuilder

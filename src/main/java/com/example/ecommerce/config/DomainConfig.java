@@ -13,8 +13,8 @@ import java.util.Optional;
 
 
 @Configuration
-@EntityScan("com.example.ecommerce.domain")
-@EnableJpaRepositories("com.example.ecommerce.repos")
+@EntityScan("com.example.ecommerce.entity")
+@EnableJpaRepositories("com.example.ecommerce.repo")
 @EnableTransactionManagement
 @EnableJpaAuditing(dateTimeProviderRef = "auditingDateTimeProvider")
 public class DomainConfig {
