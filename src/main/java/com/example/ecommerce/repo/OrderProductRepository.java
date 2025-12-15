@@ -1,0 +1,13 @@
+package com.example.ecommerce.repo;
+
+import com.example.ecommerce.entity.OrderProduct;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+
+public interface OrderProductRepository extends JpaRepository<OrderProduct, Long> {
+
+    OrderProduct findFirstByOrderId(Long id);
+
+    OrderProduct findFirstByProductId(Long id);
+
+}
