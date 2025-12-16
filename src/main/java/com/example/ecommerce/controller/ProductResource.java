@@ -2,15 +2,16 @@ package com.example.ecommerce.controller;
 
 import com.example.ecommerce.dto.ProductDTO;
 import com.example.ecommerce.service.ProductService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 
 @RestController
 @RequestMapping(value = "/api/products", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -28,7 +29,7 @@ public class ProductResource {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductDTO> getProduct(@PathVariable(name = "id") final Long id) {
+    public ResponseEntity<ProductDTO> getProduct(@PathVariable Long id) {
         return ResponseEntity.ok(productService.get(id));
     }
 
@@ -40,17 +41,16 @@ public class ProductResource {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Long> updateProduct(@PathVariable(name = "id") final Long id,
-            @RequestBody @Valid final ProductDTO productDTO) {
+    public ResponseEntity<Long> updateProduct(@PathVariable Long id,
+                                              @RequestBody @Valid final ProductDTO productDTO) {
         productService.update(id, productDTO);
         return ResponseEntity.ok(id);
     }
 
     @DeleteMapping("/{id}")
     @ApiResponse(responseCode = "204")
-    public ResponseEntity<Void> deleteProduct(@PathVariable(name = "id") final Long id) {
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
         productService.delete(id);
         return ResponseEntity.noContent().build();
     }
-
 }

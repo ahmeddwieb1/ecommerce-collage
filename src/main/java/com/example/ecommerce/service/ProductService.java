@@ -9,26 +9,28 @@ import com.example.ecommerce.util.NotFoundException;
 import com.example.ecommerce.util.ReferencedException;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
 
 @Service
 public class ProductService {
 
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
-    private final ApplicationEventPublisher publisher;
+
 
     public ProductService(final ProductRepository productRepository,
-            final CategoryRepository categoryRepository,
-            final ApplicationEventPublisher publisher) {
+                          final CategoryRepository categoryRepository) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
-        this.publisher = publisher;
     }
+
+    // ⬇️ ⬇️ ⬇️ الطرق الأساسية الموجودة من قبل ⬇️ ⬇️ ⬇️
 
     public List<ProductDTO> findAll() {
         final List<Product> products = productRepository.findAll(Sort.by("id"));
