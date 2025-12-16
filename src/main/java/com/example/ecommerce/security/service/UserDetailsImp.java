@@ -38,7 +38,7 @@ public class UserDetailsImp implements UserDetails {
         this.authorities = authorities;
     }
 
-    public static UserDetailsImp build(com.example.ecommerce.entity.User user) {
+    public static UserDetailsImp build(com.example.ecommerce.domain.User user) {
         // تحويل Role enum إلى GrantedAuthority
         GrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + user.getRole().name());
 

@@ -1,6 +1,6 @@
 package com.example.ecommerce.security.service;
 
-import com.example.ecommerce.entity.User;
+import com.example.ecommerce.domain.User;
 import com.example.ecommerce.repo.UserRepository;
 import com.example.ecommerce.security.dto.*;
 import com.example.ecommerce.security.jwt.JwtUtils;

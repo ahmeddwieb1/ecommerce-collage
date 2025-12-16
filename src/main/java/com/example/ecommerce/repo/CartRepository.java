@@ -1,7 +1,7 @@
 package com.example.ecommerce.repo;
 
 
-import com.example.ecommerce.entity.Cart;
+import com.example.ecommerce.domain.Cart;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 

@@ -4,7 +4,7 @@ import com.example.ecommerce.security.jwt.AuthEntryPointJwtImp;
 import com.example.ecommerce.security.jwt.AuthTokenFilter;
 import com.example.ecommerce.security.jwt.JwtUtils;
 import com.example.ecommerce.security.service.UserDetailsServiceImp;
-import com.example.ecommerce.entity.User;
+import com.example.ecommerce.domain.User;
 import com.example.ecommerce.repo.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;

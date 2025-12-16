@@ -17,7 +17,7 @@ public class UserDetailsServiceImp implements UserDetailsService {
     @Override
     @Transactional
     public UserDetails loadUserByUsername(String usernameOrEmail) throws UsernameNotFoundException {
-        com.example.ecommerce.entity.User user = userRepository.findByEmail(usernameOrEmail)
+        com.example.ecommerce.domain.User user = userRepository.findByEmail(usernameOrEmail)
                 .orElseGet(() -> userRepository.findByUserName(usernameOrEmail)
                         .orElseThrow(() -> new UsernameNotFoundException("User not found with username or email: " + usernameOrEmail)));
 

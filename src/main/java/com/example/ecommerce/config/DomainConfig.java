@@ -13,7 +13,7 @@ import java.util.Optional;
 
 
 @Configuration
-@EntityScan("com.example.ecommerce.entity")
+@EntityScan("com.example.ecommerce.domain")
 @EnableJpaRepositories("com.example.ecommerce.repo")
 @EnableTransactionManagement
 @EnableJpaAuditing(dateTimeProviderRef = "auditingDateTimeProvider")

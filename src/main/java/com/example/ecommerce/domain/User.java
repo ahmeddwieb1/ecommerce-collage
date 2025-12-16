@@ -1,4 +1,4 @@
-package com.example.ecommerce.entity;
+package com.example.ecommerce.domain;
 
 import jakarta.persistence.*;
 import lombok.Data;

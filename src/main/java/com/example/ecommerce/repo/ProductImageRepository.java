@@ -1,7 +1,7 @@
 package com.example.ecommerce.repo;
 
 
-import com.example.ecommerce.entity.ProductImage;
+import com.example.ecommerce.domain.ProductImage;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 

@@ -1,4 +1,4 @@
-package com.example.ecommerce.entity;
+package com.example.ecommerce.domain;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -7,15 +7,16 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 
 @Entity
 @EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
-public class OrderProduct {
+public class Category {
 
     @Id
     @Column(nullable = false, updatable = false)
@@ -23,18 +24,28 @@ public class OrderProduct {
     private Long id;
 
     @Column(nullable = false)
-    private Integer quantity;
+    private String name;
 
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal price;
+    @Column(nullable = false, name = "\"description\"")
+    private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "order_id", nullable = false)
-    private Order order;
+    @Column
+    private String imagePublicId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "product_id", nullable = false)
-    private Product product;
+    @Column
+    private String imageUrl;
+
+    @Column
+    private Integer productNum;
+
+    @Column
+    private OffsetDateTime createdAt;
+
+    @Column
+    private OffsetDateTime updatedAt;
+
+    @OneToMany(mappedBy = "category")
+    private Set<Product> categoryProducts = new HashSet<>();
 
     @CreatedDate
     @Column(nullable = false, updatable = false)
